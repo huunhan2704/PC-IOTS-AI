@@ -1,9 +1,18 @@
-# ĐỒ ÁN TỐT NGHIỆP: ỨNG DỤNG IOTS VÀ AI VÀO HỆ THỐNG WEB BÁN LINH KIỆN MÁY TÍNH
+# ĐỒ ÁN CHUYÊN NGÀNH: ỨNG DỤNG IOTS VÀ AI VÀO WEB BÁN LINH KIỆN MÁY TÍNH
 
-- **Tác giả:** Trần Hữu Nhân
-- **Chuyên ngành:** Công nghệ Thông tin - Trường Đại học Tài nguyên và Môi trường TP.HCM (HCMUNRE)
+- **Sinh viên thực hiện:** Trần Hữu Nhân — **MSSV:** `1250080122` — **Lớp:** `12_ĐH_CNPM2`
+- **Chuyên ngành:** Công nghệ Phần mềm – Khoa Công nghệ Thông tin – Trường Đại học Tài nguyên và Môi trường TP.HCM (HCMUNRE)
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Thanh Truyền
 - **Năm thực hiện:** 2026
+- **📄 Báo cáo đồ án (PDF hoàn chỉnh – 134 trang):** [1250080122_TranHuuNhan_BaoCao_DACN.pdf](./1250080122_TranHuuNhan_BaoCao_DACN.pdf)
+- **🌐 Website triển khai thực tế (Vercel):** https://pc-iots-ai-gk8s.vercel.app
+- **⚙️ Backend API (Railway Docker):** https://pc-iots-ai-production.up.railway.app
+- **📦 Cấu trúc mã nguồn trong Repository:**
+  - `backend/` — Java 21 + Spring Boot 3.2 (MVC, JWT/RBAC, MQTT Subscriber, WebSocket STOMP, AI Diagnostic & Rule Engine, SQL Server 2022)
+  - `frontend/` — React 18 + TypeScript + Vite + Tailwind CSS (TMĐT, PC Builder & AI Build PC, IoT Live Dashboard, Tư vấn AI, Bảo hành điện tử, Admin Backoffice & file `public/LinhKien_IoT_Monitor.exe`)
+  - `desktop_app.py` — Ứng dụng Desktop Hardware Monitor (Python Tkinter) đo phần cứng thật từ máy tính
+  - `esp32-firmware/` — Firmware ESP32 (`wokwi_esp32_dht22.ino`, `diagram.json`, `esp32_dht_mqtt.ino`) đọc DHT22 & cảm biến bụi quang học qua MQTT
+  - `database/` — Script khởi tạo CSDL 15 bảng & dữ liệu mẫu
 
 ---
 
