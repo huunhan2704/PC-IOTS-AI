@@ -66,6 +66,10 @@ public class AuthController {
         String email = registerRequest.getEmail() != null ? registerRequest.getEmail().trim().toLowerCase() : "";
         String phone = registerRequest.getPhone() != null ? registerRequest.getPhone().trim() : "";
 
+        if (!username.matches("^[a-zA-Z0-9._-]{3,50}$")) {
+            throw new BadRequestException("Tên đăng nhập phải từ 3–50 ký tự, viết liền không dấu (chỉ gồm chữ cái không dấu, số, dấu . _ -)");
+        }
+
         if (!email.matches("^[a-zA-Z0-9._%+-]+@gmail\\.com$")) {
             throw new BadRequestException("Email bắt buộc phải có định dạng @gmail.com (VD: tenban@gmail.com)");
         }
@@ -99,7 +103,7 @@ public class AuthController {
 
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        registerRequest.getUsername(),
+                        username,
                         registerRequest.getPassword()
                 )
         );

@@ -26,6 +26,12 @@ export const RegisterPage: React.FC = () => {
       return;
     }
 
+    const normalizedUsername = username.trim();
+    if (!/^[a-zA-Z0-9._-]{3,50}$/.test(normalizedUsername)) {
+      toast.error('Tên đăng nhập phải từ 3–50 ký tự, viết liền không dấu (VD: truyen123)');
+      return;
+    }
+
     const normalizedEmail = email.trim().toLowerCase();
     if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(normalizedEmail)) {
       toast.error('Email bắt buộc phải có định dạng @gmail.com (VD: example@gmail.com)');
@@ -83,7 +89,7 @@ export const RegisterPage: React.FC = () => {
 
       <form onSubmit={handleRegister} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
         <Input
-          label="Tên đăng nhập *"
+          label="Tên đăng nhập (viết liền không dấu) *"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="nhan123"

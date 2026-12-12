@@ -2,6 +2,7 @@ package com.linhkien.iotai.exception;
 
 import com.linhkien.iotai.dto.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -54,6 +55,13 @@ public class GlobalExceptionHandler {
         });
         String msg = firstMsg.length() > 0 ? firstMsg.toString() : "Dữ liệu gửi lên không hợp lệ";
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.error(msg, errors));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+        log.warn("DataIntegrityViolation: {}", ex.getMostSpecificCause() != null ? ex.getMostSpecificCause().getMessage() : ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.error("Dữ liệu bị trùng lặp hoặc không hợp lệ (Tên đăng nhập, Email hoặc Số điện thoại đã tồn tại trong hệ thống)."));
     }
 
     @ExceptionHandler(Exception.class)
